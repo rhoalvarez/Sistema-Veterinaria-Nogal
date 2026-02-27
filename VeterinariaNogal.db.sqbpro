@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="VeterinariaNogal.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="browser structure pragmas query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="2148"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="Clientes" custom_title="0" dock_id="1" table="4,8:mainClientes"/><dock_state state="000000ff00000000fd00000001000000020000044d000002a0fc0100000001fb000000160064006f0063006b00420072006f007700730065003101000000000000044d0000011100ffffff000002870000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings/></tab_browse><tab_sql><sql name="SQL 1*">CREATE TABLE Clientes (
+    id_cliente INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre TEXT NOT NULL,
+    telefono TEXT NOT NULL,
+    email TEXT
+);
+
+CREATE TABLE Pacientes (
+    id_paciente INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre TEXT NOT NULL,
+    especie TEXT NOT NULL,
+    sexo TEXT CHECK (sexo IN ('Macho','Hembra')) NOT NULL,
+    fecha_nacimiento TEXT NOT NULL,
+    id_cliente INTEGER NOT NULL,
+    FOREIGN KEY (id_cliente) REFERENCES Clientes(id_cliente)
+);
+
+CREATE TABLE Turnos (
+    id_turno INTEGER PRIMARY KEY AUTOINCREMENT,
+    fecha TEXT NOT NULL,
+    motivo TEXT NOT NULL,
+    id_paciente INTEGER NOT NULL,
+    FOREIGN KEY (id_paciente) REFERENCES Pacientes(id_paciente)
+);
+
+CREATE TABLE FichasClinicas (
+    id_ficha INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_paciente INTEGER NOT NULL,
+    seguimiento_enfermedad TEXT,
+    historia_clinica TEXT,
+    tratamiento TEXT,
+    frecuencia TEXT,
+    dosis TEXT,
+    fecha TEXT NOT NULL,
+    FOREIGN KEY (id_paciente) REFERENCES Pacientes(id_paciente)
+);
+
+CREATE TABLE CuentasCorrientes (
+    id_cuenta INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_cliente INTEGER NOT NULL,
+    fecha_venta TEXT NOT NULL,
+    fecha_vencimiento TEXT NOT NULL,
+    total REAL NOT NULL,
+    cuotas_pagadas INTEGER DEFAULT 0,
+    estado TEXT DEFAULT 'Pendiente',
+    FOREIGN KEY (id_cliente) REFERENCES Clientes(id_cliente)
+);
+
+CREATE TABLE Pagos (
+    id_pago INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_cuenta INTEGER NOT NULL,
+    fecha_pago TEXT NOT NULL,
+    monto REAL NOT NULL,
+    FOREIGN KEY (id_cuenta) REFERENCES CuentasCorrientes(id_cuenta)
+);
+
+CREATE TABLE Proveedores (
+    id_proveedor INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre TEXT NOT NULL,
+    telefono TEXT,
+    email TEXT
+);
+
+CREATE TABLE Productos (
+    id_producto INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre TEXT NOT NULL,
+    codigo TEXT NOT NULL,
+    tipo TEXT,
+    descripcion TEXT,
+    precio REAL NOT NULL,
+    precio_iva REAL,
+    precio_venta REAL,
+    precio_mayorista REAL,
+    precio_minorista REAL,
+    id_proveedor INTEGER NOT NULL,
+    FOREIGN KEY (id_proveedor) REFERENCES Proveedores(id_proveedor)
+);
+
+CREATE TABLE Stock (
+    id_stock INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_producto INTEGER NOT NULL,
+    cantidad INTEGER NOT NULL,
+    FOREIGN KEY (id_producto) REFERENCES Productos(id_producto)
+);
+
+CREATE TABLE HistoriaClinica (
+    id_historia INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_paciente INTEGER NOT NULL,
+    fecha TEXT NOT NULL,
+    motivo_consulta TEXT,
+    diagnostico TEXT,
+    tratamiento TEXT,
+    dosis TEXT,
+    frecuencia TEXT,
+    observaciones TEXT,
+    FOREIGN KEY (id_paciente) REFERENCES Pacientes(id_paciente)
+);
+
+ALTER TABLE FichasClinicas DROP COLUMN historia_clinica;
+SELECT * FROM FichasClinicas;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</sql><current_tab id="0"/></tab_sql></sqlb_project>
